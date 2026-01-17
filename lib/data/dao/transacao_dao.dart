@@ -5,53 +5,12 @@ import '../db/schema.dart';
 import '../../models/resumo_mes.dart';
 import '../../models/transacao.dart';
 
-class TransacaoComCategoria {
-  final Transacao transacao;
-  final String nomeCategoria;
-  final String iconeCategoria;
-  final int corCategoria;
-
-  TransacaoComCategoria({
-    required this.transacao,
-    required this.nomeCategoria,
-    required this.iconeCategoria,
-    required this.corCategoria,
-  });
-}
-
 class TransacaoDao {
   final BancoLocal _banco;
   TransacaoDao(this._banco);
 
   String _mesAno(int mes, int ano) =>
       '${ano.toString().padLeft(4, '0')}-${mes.toString().padLeft(2, '0')}';
-
-  int _parseCor(Object? raw) {
-    // No seu schema "cor" é TEXT e você salva cor.toString().
-    // Mesmo assim, esse parse aguenta int/num/hex caso mude depois.
-    if (raw == null) return 0xFF9E9E9E;
-
-    if (raw is int) return raw;
-    if (raw is num) return raw.toInt();
-
-    final s = raw.toString().trim();
-    if (s.isEmpty) return 0xFF9E9E9E;
-
-    // tenta "123456"
-    final n = int.tryParse(s);
-    if (n != null) return n;
-
-    // tenta "0xff4caf50" / "ff4caf50"
-    final hex = s.toLowerCase().replaceFirst('0x', '');
-    final hexNum = int.tryParse(hex, radix: 16);
-    if (hexNum != null) {
-      // se vier sem alpha (6 bytes), adiciona FF
-      if (hex.length <= 6) return 0xFF000000 | hexNum;
-      return hexNum;
-    }
-
-    return 0xFF9E9E9E;
-  }
 
   Future<int> inserir(Transacao t) async {
     final db = await _banco.database;
@@ -94,9 +53,7 @@ class TransacaoDao {
   }
 
   /// Resumo do mês (receitas e despesas).
-  ///
-  /// Importante: usa JOIN com categorias para não somar transações
-  /// de categorias deletadas (quando FK/cascade não estava ativo).
+  /// Usa JOIN com categorias para evitar lixo antigo caso já tenha existido sem FK. [file:57]
   Future<ResumoMes> resumoMes({required int mes, required int ano}) async {
     final db = await _banco.database;
     final mesAno = _mesAno(mes, ano);
@@ -134,31 +91,69 @@ WHERE c.ativa = 1
       where.add('t.categoriaId = ?');
       args.add(categoriaId);
     }
-    if (tipo != null && tipo.trim().isNotEmpty) {
+
+    final tipoNorm = tipo?.trim().toLowerCase();
+    if (tipoNorm != null && tipoNorm.isNotEmpty) {
       where.add('t.tipo = ?');
-      args.add(tipo.trim());
+      args.add(tipoNorm);
     }
 
     final rows = await db.rawQuery('''
 SELECT 
   t.*,
-  c.nome AS nomeCategoria,
-  c.icone AS iconeCategoria,
-  c.cor AS corCategoria
+  c.nome AS categoria_nome,
+  c.icone AS categoria_icone,
+  c.cor AS categoria_cor
 FROM ${Schema.tabelaTransacoes} t
 JOIN ${Schema.tabelaCategorias} c ON c.id = t.categoriaId
 WHERE ${where.join(' AND ')}
 ORDER BY t.data DESC, t.id DESC
 ''', args);
 
-    return rows.map((m) {
-      final transacao = Transacao.fromMap(m);
-      return TransacaoComCategoria(
-        transacao: transacao,
-        nomeCategoria: (m['nomeCategoria'] as String),
-        iconeCategoria: (m['iconeCategoria'] as String),
-        corCategoria: _parseCor(m['corCategoria']),
-      );
-    }).toList();
+    return rows.map((m) => TransacaoComCategoria.fromMap(m)).toList();
+  }
+
+  /// MVP5: intervalo de datas (inclusive)
+  Future<List<TransacaoComCategoria>> listarPorPeriodo({
+    required DateTime inicio,
+    required DateTime fim,
+    int? categoriaId,
+    String? tipo,
+  }) async {
+    final db = await _banco.database;
+
+    final where = <String>[
+      't.data >= ?',
+      't.data <= ?',
+    ];
+    final args = <Object?>[
+      inicio.toIso8601String(),
+      fim.toIso8601String(),
+    ];
+
+    if (categoriaId != null) {
+      where.add('t.categoriaId = ?');
+      args.add(categoriaId);
+    }
+
+    final tipoNorm = tipo?.trim().toLowerCase();
+    if (tipoNorm != null && tipoNorm.isNotEmpty) {
+      where.add('t.tipo = ?');
+      args.add(tipoNorm);
+    }
+
+    final rows = await db.rawQuery('''
+SELECT 
+  t.*,
+  c.nome AS categoria_nome,
+  c.icone AS categoria_icone,
+  c.cor AS categoria_cor
+FROM ${Schema.tabelaTransacoes} t
+JOIN ${Schema.tabelaCategorias} c ON c.id = t.categoriaId
+WHERE ${where.join(' AND ')}
+ORDER BY t.data DESC, t.id DESC
+''', args);
+
+    return rows.map((m) => TransacaoComCategoria.fromMap(m)).toList();
   }
 }

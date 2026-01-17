@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/utils/formatacao_servico.dart';
+import '../../services/formatacao_servico.dart';
 import '../../models/categoria.dart';
+import '../../models/transacao.dart';
 import '../../viewmodels/estado_ui.dart';
-import '../../viewmodels/transacao_viewmodel.dart';
 import '../../viewmodels/categoria_viewmodel.dart';
+import '../../viewmodels/transacao_viewmodel.dart';
 import 'transacao_form_view.dart';
 
 class TransacaoListaView extends StatefulWidget {
@@ -20,7 +21,6 @@ class _TransacaoListaViewState extends State<TransacaoListaView> {
   void initState() {
     super.initState();
 
-    // Carrega uma vez ao abrir a tela.
     Future.microtask(() async {
       if (!mounted) return;
       await context.read<CategoriaViewModel>().carregar();
@@ -35,13 +35,12 @@ class _TransacaoListaViewState extends State<TransacaoListaView> {
       MaterialPageRoute(builder: (_) => const TransacaoFormView()),
     );
 
-    // Recarrega ao voltar somente se salvou (ou se você preferir, sempre).
     if (ok == true && mounted) {
       await context.read<TransacaoViewModel>().carregar();
     }
   }
 
-  Future<void> _abrirFormEditar(TransacaoViewModel vm, dynamic t) async {
+  Future<void> _abrirFormEditar(TransacaoViewModel vm, Transacao t) async {
     final ok = await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => TransacaoFormView(transacaoEditar: t)),
@@ -80,9 +79,9 @@ class _TransacaoListaViewState extends State<TransacaoListaView> {
             tipo: vm.filtroTipo,
             categoriaId: vm.filtroCategoriaId,
             categorias: catVm.categorias,
-            onMesAnoChanged: (m, a) async => vm.setMesAno(m, a),
-            onTipoChanged: (t) async => vm.setFiltroTipo(t),
-            onCategoriaChanged: (c) async => vm.setFiltroCategoria(c),
+            onMesAnoChanged: (m, a) => vm.setMesAno(m, a),
+            onTipoChanged: (t) => vm.setFiltroTipo(t),
+            onCategoriaChanged: (c) => vm.setFiltroCategoria(c),
           ),
           Expanded(
             child: Builder(
@@ -101,56 +100,57 @@ class _TransacaoListaViewState extends State<TransacaoListaView> {
                   itemCount: vm.itens.length,
                   separatorBuilder: (_, __) => const Divider(height: 1),
                   itemBuilder: (_, i) {
-                    final item = vm.itens[i];
-                    final t = item.transacao;
-                    final isDespesa = t.tipo == 'despesa';
+                    final item = vm.itens[i]; // TransacaoComCategoria
+                    final isDespesa = item.tipo == 'despesa';
+
+                    final titulo = (item.descricao ?? '').trim().isNotEmpty
+                        ? item.descricao!.trim()
+                        : (item.nomeCategoria ?? 'Sem categoria');
+
+                    final nomeCat = (item.nomeCategoria ?? 'Sem categoria');
+
+                    final cor = item.corCategoria ?? 0xFF9E9E9E;
 
                     return ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: Color(item.corCategoria),
+                        backgroundColor: Color(cor),
                         child: Text(
-                          item.nomeCategoria.isNotEmpty
-                              ? item.nomeCategoria[0].toUpperCase()
-                              : '?',
+                          nomeCat.isNotEmpty ? nomeCat[0].toUpperCase() : '?',
                         ),
                       ),
-                      title: Text(
-                        t.descricao?.trim().isNotEmpty == true
-                            ? t.descricao!
-                            : item.nomeCategoria,
-                      ),
+                      title: Text(titulo),
                       subtitle: Text(
-                        '${FormatacaoServico.dataCurta(t.data)} • ${item.nomeCategoria}',
+                        '${FormatacaoServico.data(item.data)} • $nomeCat',
                       ),
                       trailing: Text(
-                        '${isDespesa ? '- ' : '+ '}${FormatacaoServico.moeda(t.valor)}',
+                        '${isDespesa ? '- ' : '+ '}${FormatacaoServico.moeda(item.valor)}',
                         style: TextStyle(
                           color: isDespesa ? Colors.red : Colors.green,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      onTap: () => _abrirFormEditar(vm, t),
+                      onTap: () => _abrirFormEditar(vm, item.toTransacao()),
                       onLongPress: () async {
                         final ok = await showDialog<bool>(
                           context: context,
-                          builder: (_) => AlertDialog(
+                          builder: (ctx) => AlertDialog(
                             title: const Text('Excluir?'),
                             content: const Text('Deseja excluir esta transação?'),
                             actions: [
                               TextButton(
-                                onPressed: () => Navigator.pop(context, false),
+                                onPressed: () => Navigator.pop(ctx, false),
                                 child: const Text('Cancelar'),
                               ),
                               FilledButton(
-                                onPressed: () => Navigator.pop(context, true),
+                                onPressed: () => Navigator.pop(ctx, true),
                                 child: const Text('Excluir'),
                               ),
                             ],
                           ),
                         );
 
-                        if (ok == true && t.id != null) {
-                          await vm.remover(t.id!);
+                        if (ok == true && item.id != null) {
+                          await vm.remover(item.id!);
                         }
                       },
                     );
@@ -222,7 +222,7 @@ class _Filtros extends StatelessWidget {
               DropdownMenuItem(value: 'receita', child: Text('Receita')),
               DropdownMenuItem(value: 'despesa', child: Text('Despesa')),
             ],
-            onChanged: (v) => onTipoChanged(v),
+            onChanged: onTipoChanged,
           ),
           DropdownButton<int?>(
             value: categoriaId,
@@ -235,7 +235,7 @@ class _Filtros extends StatelessWidget {
                 ),
               ),
             ],
-            onChanged: (v) => onCategoriaChanged(v),
+            onChanged: onCategoriaChanged,
           ),
         ],
       ),

@@ -8,20 +8,25 @@ import 'data/dao/transacao_dao.dart';
 import 'data/dao/relatorio_dao.dart';
 import 'data/dao/recorrencia_dao.dart';
 import 'data/dao/orcamento_dao.dart';
+import 'data/dao/meta_dao.dart';
 
 import 'services/recorrencia_servico.dart';
+import 'services/exportacao_csv_servico.dart';
+import 'services/exportacao_pdf_servico.dart';
 
 import 'repositories/categoria_repositorio.dart';
 import 'repositories/transacao_repositorio.dart';
 import 'repositories/relatorio_repositorio.dart';
 import 'repositories/recorrencia_repositorio.dart';
 import 'repositories/orcamento_repositorio.dart';
+import 'repositories/meta_repositorio.dart';
 
 import 'repositories/categoria_repositorio_impl.dart';
 import 'repositories/transacao_repositorio_impl.dart';
 import 'repositories/relatorio_repositorio_impl.dart';
 import 'repositories/recorrencia_repositorio_impl.dart';
 import 'repositories/orcamento_repositorio_impl.dart';
+import 'repositories/meta_repositorio_impl.dart';
 
 import 'viewmodels/categoria_viewmodel.dart';
 import 'viewmodels/home_viewmodel.dart';
@@ -29,6 +34,8 @@ import 'viewmodels/transacao_viewmodel.dart';
 import 'viewmodels/relatorio_viewmodel.dart';
 import 'viewmodels/recorrencia_viewmodel.dart';
 import 'viewmodels/orcamento_viewmodel.dart';
+import 'viewmodels/meta_viewmodel.dart';
+import 'viewmodels/exportacao_viewmodel.dart';
 
 import 'view/home/home_view.dart';
 
@@ -50,8 +57,9 @@ class App extends StatelessWidget {
         Provider<RelatorioDao>(create: (_) => RelatorioDao(banco)),
         Provider<RecorrenciaDao>(create: (_) => RecorrenciaDao(banco)),
         Provider<OrcamentoDao>(create: (_) => OrcamentoDao(banco)),
+        Provider<MetaDao>(create: (_) => MetaDao(banco)),
 
-        // Services (MVP3)
+        // Services
         Provider<RecorrenciaServico>(
           create: (ctx) => RecorrenciaServico(
             ctx.read<BancoLocal>(),
@@ -59,7 +67,11 @@ class App extends StatelessWidget {
           ),
         ),
 
-        // Repositórios (interfaces)
+        // MVP5 (Exportação)
+        Provider<ExportacaoCsvServico>(create: (_) => ExportacaoCsvServico()),
+        Provider<ExportacaoPdfServico>(create: (_) => ExportacaoPdfServico()),
+
+        // Repositórios
         Provider<CategoriaRepositorio>(
           create: (ctx) => CategoriaRepositorioImpl(ctx.read<CategoriaDao>()),
         ),
@@ -78,6 +90,12 @@ class App extends StatelessWidget {
         Provider<OrcamentoRepositorio>(
           create: (ctx) => OrcamentoRepositorioImpl(ctx.read<OrcamentoDao>()),
         ),
+        Provider<MetaRepositorio>(
+          create: (ctx) => MetaRepositorioImpl(
+            ctx.read<MetaDao>(),
+            ctx.read<TransacaoRepositorio>(),
+          ),
+        ),
 
         // ViewModels
         ChangeNotifierProvider<HomeViewModel>(
@@ -91,14 +109,20 @@ class App extends StatelessWidget {
           create: (ctx) => CategoriaViewModel(ctx.read<CategoriaRepositorio>()),
         ),
 
-        // CORRETO: reaproveitar o previous (não criar instância nova no update)
+        // TransacaoViewModel depende do HomeViewModel
         ChangeNotifierProxyProvider<HomeViewModel, TransacaoViewModel>(
           create: (ctx) => TransacaoViewModel(
             ctx.read<TransacaoRepositorio>(),
             ctx.read<HomeViewModel>(),
           ),
           update: (ctx, homeVm, previous) {
-            previous!.atualizarHomeVm(homeVm);
+            if (previous == null) {
+              return TransacaoViewModel(
+                ctx.read<TransacaoRepositorio>(),
+                homeVm,
+              );
+            }
+            previous.atualizarHomeVm(homeVm);
             return previous;
           },
         ),
@@ -108,20 +132,52 @@ class App extends StatelessWidget {
         ),
 
         ChangeNotifierProvider<RecorrenciaViewModel>(
-          create: (ctx) => RecorrenciaViewModel(ctx.read<RecorrenciaRepositorio>()),
+          create: (ctx) =>
+              RecorrenciaViewModel(ctx.read<RecorrenciaRepositorio>()),
         ),
 
         ChangeNotifierProvider<OrcamentoViewModel>(
           create: (ctx) => OrcamentoViewModel(ctx.read<OrcamentoRepositorio>()),
         ),
+
+        ChangeNotifierProvider<MetaViewModel>(
+          create: (ctx) => MetaViewModel(ctx.read<MetaRepositorio>()),
+        ),
+
+        // MVP5: ExportacaoViewModel
+        ChangeNotifierProvider<ExportacaoViewModel>(
+          create: (ctx) => ExportacaoViewModel(
+            transacaoRepositorio: ctx.read<TransacaoRepositorio>(),
+            csvServico: ctx.read<ExportacaoCsvServico>(),
+            pdfServico: ctx.read<ExportacaoPdfServico>(),
+          ),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'App Financeiro',
+
+        // Tema claro
         theme: ThemeData(
           useMaterial3: true,
-          colorSchemeSeed: Colors.green,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.green,
+            brightness: Brightness.light,
+          ),
         ),
+
+        // Tema escuro
+        darkTheme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.green,
+            brightness: Brightness.dark,
+          ),
+        ),
+
+        // Segue o tema do sistema (celular)
+        themeMode: ThemeMode.system, // [web:101]
+
         home: const HomeView(),
       ),
     );

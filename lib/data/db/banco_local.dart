@@ -1,6 +1,5 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-
 import 'schema.dart';
 
 class BancoLocal {
@@ -21,49 +20,67 @@ class BancoLocal {
     return openDatabase(
       path,
       version: Schema.dbVersion,
-
-      // MUITO IMPORTANTE: habilita FK/CASCADE no SQLite.
       onConfigure: (db) async {
+        // FK/CASCADE
         await db.execute('PRAGMA foreign_keys = ON');
       },
-
       onCreate: (db, version) async {
-        // MVP1
+        // v1 (MVP1)
         await db.execute(Schema.createCategorias);
         await db.execute(Schema.createTransacoes);
         await db.execute(Schema.idxTransacaoData);
         await db.execute(Schema.idxTransacaoCategoria);
         await db.execute(Schema.idxTransacaoTipo);
 
-        // MVP3
+        // v2 (MVP3)
         await db.execute(Schema.createRecorrencias);
         await db.execute(Schema.idxRecorrenciaProxima);
 
-        // MVP4
+        // v3 (MVP4)
         await db.execute(Schema.createOrcamentos);
         await db.execute(Schema.idxOrcamentoMesAno);
+
+        // v5 (MVP4.2 - Metas)
+        await db.execute(Schema.createMetas);
+        await db.execute(Schema.idxMetaAtivaData);
+
+        // Obs: ehFixa já entra no CREATE TABLE de categorias (Schema.createCategorias).
       },
-
       onUpgrade: (db, oldVersion, newVersion) async {
-        // v1 -> v2 (MVP3)
-        if (oldVersion < 2) {
-          await db.execute(Schema.createRecorrencias);
-          await db.execute(Schema.idxRecorrenciaProxima);
-        }
+        // Rodar upgrades de forma incremental e segura.
+        // Dica: envolver em transaction melhora consistência. [file:57]
+        await db.transaction((txn) async {
+          // v1 -> v2 (MVP3)
+          if (oldVersion < 2) {
+            await txn.execute(Schema.createRecorrencias);
+            await txn.execute(Schema.idxRecorrenciaProxima);
+          }
 
-        // v2 -> v3 (MVP4)
-        if (oldVersion < 3) {
-          await db.execute(Schema.createOrcamentos);
-          await db.execute(Schema.idxOrcamentoMesAno);
-        }
+          // v2 -> v3 (MVP4)
+          if (oldVersion < 3) {
+            await txn.execute(Schema.createOrcamentos);
+            await txn.execute(Schema.idxOrcamentoMesAno);
+          }
 
-        // v3 -> v4 (MVP4.1: categorias.ehFixa)
-        if (oldVersion < 4) {
-          await db.execute('''
-ALTER TABLE ${Schema.tabelaCategorias}
-ADD COLUMN ${Schema.colCategoriaEhFixa} INTEGER NOT NULL DEFAULT 0;
-''');
-        }
+          // v3 -> v4 (MVP4.1: categorias.ehFixa)
+          if (oldVersion < 4) {
+            await txn.execute(Schema.alterAddEhFixa());
+          }
+
+          // v4 -> v5 (MVP4.2: metas)
+          if (oldVersion < 5) {
+            await txn.execute(Schema.createMetas);
+            await txn.execute(Schema.idxMetaAtivaData);
+          }
+
+          // Reforço: índices com IF NOT EXISTS (não falha se já existir).
+          await txn.execute(Schema.idxTransacaoData);
+          await txn.execute(Schema.idxTransacaoCategoria);
+          await txn.execute(Schema.idxTransacaoTipo);
+          await txn.execute(Schema.idxRecorrenciaProxima);
+          await txn.execute(Schema.idxOrcamentoMesAno);
+          await txn.execute(Schema.idxMetaAtivaData);
+        });
       },
     );
   }
@@ -73,7 +90,6 @@ ADD COLUMN ${Schema.colCategoriaEhFixa} INTEGER NOT NULL DEFAULT 0;
     _db = null;
   }
 
-  /// Útil para debug quando mudar schema/migração.
   Future<void> apagarBanco() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, Schema.dbName);

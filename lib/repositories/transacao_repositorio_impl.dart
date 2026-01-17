@@ -29,9 +29,33 @@ class TransacaoRepositorioImpl implements TransacaoRepositorio {
     required int ano,
     int? categoriaId,
     String? tipo,
-  }) =>
-      dao.listarPorMes(mes: mes, ano: ano, categoriaId: categoriaId, tipo: tipo);
+  }) {
+    return dao.listarPorMes(
+      mes: mes,
+      ano: ano,
+      categoriaId: categoriaId,
+      tipo: tipo,
+    );
+  }
+
+  /// MVP5: exportação por intervalo (data início/fim) [file:76]
+  @override
+  Future<List<TransacaoComCategoria>> listarPorPeriodo({
+    required DateTime inicio,
+    required DateTime fim,
+    int? categoriaId,
+    String? tipo,
+  }) {
+    return dao.listarPorPeriodo(
+      inicio: inicio,
+      fim: fim,
+      categoriaId: categoriaId,
+      tipo: tipo,
+    );
+  }
 
   @override
-  Future<ResumoMes> resumoMes({required int mes, required int ano}) => dao.resumoMes(mes: mes, ano: ano);
+  Future<ResumoMes> resumoMes({required int mes, required int ano}) {
+    return dao.resumoMes(mes: mes, ano: ano);
+  }
 }
