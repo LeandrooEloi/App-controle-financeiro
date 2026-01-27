@@ -1,16 +1,170 @@
-# dindinup
+# DindinUp — App de Gerenciamento Financeiro Pessoal (Flutter)
 
-A new Flutter project.
+O **DindinUp** é um aplicativo mobile de **controle financeiro pessoal**, focado em registrar receitas e despesas, organizar por categorias e gerar **relatórios** com exportação em **PDF** e **CSV**.  
+Este projeto foi desenvolvido para **portfólio**, aplicando boas práticas de arquitetura (**MVVM**) e persistência local com **SQLite**.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Destaques do projeto
 
-A few resources to get you started if this is your first Flutter project:
+- Arquitetura **MVVM** com separação clara de responsabilidades
+- Gerenciamento de estado com **Provider**
+- Persistência local usando **SQLite (sqflite)**
+- Relatórios com resumo do período + listagem de transações
+- Exportação de dados em **PDF** e **CSV**
+- Gráficos usando **fl_chart**
+- Compartilhamento de arquivos com **share_plus**
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Prints das telas
+
+
+
+### Home
+![Home](assets/screenshots/home.jpg)
+
+### Transações (Lista)
+![Transações - Lista](assets/screenshots/transacoes_lista.jpg)
+
+### Transações (Form)
+![Transações - Form](assets/screenshots/transacao_form.jpg)
+
+### Categorias
+![Categorias](assets/screenshots/categorias.jpg)
+
+### Metas
+![Metas](assets/screenshots/metas.jpg)
+
+### Relatórios
+![Relatórios](assets/screenshots/relatorios.jpg)
+
+### Exportação (PDF/CSV)
+![Exportação](assets/screenshots/exportacao.jpg)
+
+### Orçamento / Configuração
+![Orçamento](assets/screenshots/orcamento.jpg)
+
+### Recorrências
+![Recorrências](assets/screenshots/recorrencias.jpg)
+
+---
+
+## Funcionalidades
+
+- [x] Cadastro de receitas e despesas
+- [x] Categorias para organizar transações
+- [x] Metas financeiras
+- [x] Recorrências (lançamentos recorrentes)
+- [x] Relatórios por período com resumo (receitas, despesas, saldo)
+- [x] Gráficos (visão geral)
+- [x] Exportação para PDF
+- [x] Exportação para CSV
+- [x] Compartilhamento do arquivo exportado
+
+---
+
+## Arquitetura (MVVM)
+
+O app foi construído utilizando **MVVM (Model–View–ViewModel)** para manter o projeto escalável e fácil de manter.
+
+### Como o MVVM foi aplicado
+
+- **View (`lib/view/...`)**
+    - Contém as telas e componentes de UI.
+    - Ex.: `home_view.dart`, `transacao_lista_view.dart`, `relatorio_view.dart`.
+
+- **ViewModel (`lib/viewmodel/...`)**
+    - Gerencia o estado da tela e regras de apresentação.
+    - Expõe métodos para a View (ex.: carregar lista, filtrar período, exportar PDF/CSV).
+    - Notifica a UI via **Provider**.
+
+- **Model (`lib/models/...`)**
+    - Define as entidades do domínio (ex.: `Transacao`, `Categoria`).
+    - Inclui mapeamentos necessários para persistência.
+
+- **Repositories (`lib/repositories/...`)**
+    - Isola o acesso a dados (CRUD no banco, consultas, filtros).
+    - Mantém a ViewModel desacoplada da camada de dados.
+
+- **Services (`lib/services/...`)**
+    - Serviços auxiliares e regras específicas, como:
+        - `exportacao_pdf_servico.dart` (geração de PDF)
+        - `exportacao_csv_servico.dart` (geração de CSV)
+        - `formatacao_servico.dart` (datas, moeda etc.)
+
+---
+
+## Persistência de dados (SQLite / sqflite)
+
+O armazenamento é feito localmente usando **SQLite** através do package **sqflite**, permitindo:
+
+- Uso offline
+- Leitura e escrita rápidas
+- Controle total sobre consultas por período, categoria, tipo e recorrência
+
+A estrutura de dados segue o padrão:
+- Tabela de **transações** (data, tipo, valor, descrição, idCategoria, etc.)
+- Tabela de **categorias**
+- (Opcional) tabelas auxiliares para **metas**, **recorrências** e configurações
+
+---
+
+## Tecnologias e dependências
+
+Principais packages usados:
+
+- `provider` — gerenciamento de estado
+- `sqflite` — banco de dados SQLite
+- `path` / `path_provider` — suporte a caminhos e arquivos
+- `intl` — formatação de datas e moeda
+- `pdf` — geração de relatórios em PDF
+- `csv` — exportação de dados para CSV
+- `fl_chart` — gráficos
+- `share_plus` — compartilhamento de arquivos exportados
+
+---
+
+## Estrutura de pastas (resumo)
+
+lib/
+ core/
+ data/
+ models/
+ repositories/
+ view/
+ viewmodels/
+ app.dart
+ main.dart
+
+
+---
+
+## Como executar o projeto
+
+### Requisitos
+- Flutter instalado e configurado
+- Android Studio/VS Code
+- Emulador ou dispositivo físico
+
+### Passos
+
+```bash
+# 1) Clonar o repositório
+git clone https://github.com/SEU_USUARIO/SEU_REPO.git
+
+# 2) Entrar na pasta
+cd SEU_REPO
+
+# 3) Baixar dependências
+flutter pub get
+
+# 4) Rodar o app
+flutter run
+
+### Autor
+Leandro Oliveira
+GitHub: https://github.com/LeandrooEloi
+LinkedIn: https://www.linkedin.com/in/leandro-eloi-a9b1443a9/
+
+

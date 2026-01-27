@@ -161,7 +161,7 @@ class App extends StatelessWidget {
         theme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.green,
+            seedColor: Colors.blue,
             brightness: Brightness.light,
           ),
         ),
@@ -170,7 +170,7 @@ class App extends StatelessWidget {
         darkTheme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.green,
+            seedColor: Colors.blue,
             brightness: Brightness.dark,
           ),
         ),

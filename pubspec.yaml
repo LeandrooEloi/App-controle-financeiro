@@ -27,8 +27,12 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.13.1
 
+flutter_icons:
+  android: true
 
+  image_path: "assets/icon/dindin.jpg"
   flutter_lints: ^5.0.0
 
 

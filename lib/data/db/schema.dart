@@ -4,11 +4,7 @@ class Schema {
   // Banco
   static const dbName = 'financeiro.db';
 
-  /// v1 MVP1: categorias + transacoes
-  /// v2 MVP3: recorrencias
-  /// v3 MVP4: orcamentos
-  /// v4 MVP4.1: categorias.ehFixa
-  /// v5 MVP4.2: metas
+
   static const dbVersion = 5;
 
   // Tabelas
@@ -22,7 +18,7 @@ class Schema {
   static const colCategoriaEhFixa = 'ehFixa';
 
   // MVP1 - Categorias
-  // IMPORTANTE: já inclui ehFixa (v4) para instalações novas.
+
   static const createCategorias = '''
 CREATE TABLE $tabelaCategorias (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
