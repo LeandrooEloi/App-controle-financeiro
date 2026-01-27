@@ -19,26 +19,41 @@ Este projeto foi desenvolvido para **portfólio**, aplicando boas práticas de a
 
 ## Prints das telas
 
+<p align="center">
+  <img src="assets/screenshorts/home.jpg" width="220" />
+  <img src="assets/screenshorts/transacoes_lista.jpg" width="220" />
+  <img src="assets/screenshorts/transacao_form.jpg" width="220" />
+</p>
+<p align="center">
+  <sub><b>Home</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Transações (Lista)</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Transações (Form)</b></sub>
+</p>
 
+<br/>
 
-<p>
-  <img src="assets/screenshorts/home.jpg" width="260" />
-  <img src="assets/screenshorts/transacoes_lista.jpg" width="260" />
+<p align="center">
+  <img src="assets/screenshorts/categorias.jpg" width="220" />
+  <img src="assets/screenshorts/metas.jpg" width="220" />
+  <img src="assets/screenshorts/relatorios.jpg" width="220" />
 </p>
-<p>
-  <img src="assets/screenshorts/transacao_form.jpg" width="260" />
-  <img src="assets/screenshorts/categorias.jpg" width="260" />
+<p align="center">
+  <sub><b>Categorias</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Metas</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Relatórios</b></sub>
 </p>
-<p>
-  <img src="assets/screenshorts/metas.jpg" width="260" />
-  <img src="assets/screenshorts/relatorios.jpg" width="260" />
+
+<br/>
+
+<p align="center">
+  <img src="assets/screenshorts/exportacao.jpg" width="220" />
+  <img src="assets/screenshorts/orcamento.jpg" width="220" />
+  <img src="assets/screenshorts/recorrencias.jpg" width="220" />
 </p>
-<p>
-  <img src="assets/screenshorts/exportacao.jpg" width="260" />
-  <img src="assets/screenshorts/orcamento.jpg" width="260" />
-</p>
-<p>
-  <img src="assets/screenshorts/recorrencias.jpg" width="260" />
+<p align="center">
+  <sub><b>Exportação (PDF/CSV)</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Orçamento / Config.</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <sub><b>Recorrências</b></sub>
 </p>
 
 
