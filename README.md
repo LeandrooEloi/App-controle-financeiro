@@ -171,10 +171,10 @@ lib/
 
 ```bash
 # 1) Clonar o repositório
-git clone https://https://github.com/LeandrooEloi/App-controle-financeiro.git
+git clone https://github.com/LeandrooEloi/App-controle-financeiro.git
 
 # 2) Entrar na pasta
-cd SEU_REPO
+cd https://github.com/LeandrooEloi/App-controle-financeiro.git
 
 # 3) Baixar dependências
 flutter pub get
@@ -185,6 +185,7 @@ flutter run
 ### Autor
 Leandro Oliveira
 GitHub: https://github.com/LeandrooEloi
+
 LinkedIn: https://www.linkedin.com/in/leandro-eloi-a9b1443a9/
 
 
