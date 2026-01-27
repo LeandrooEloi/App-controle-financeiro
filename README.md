@@ -22,31 +22,31 @@ Este projeto foi desenvolvido para **portfólio**, aplicando boas práticas de a
 
 
 ### Home
-![Home](assets/screenshots/home.jpg)
+![Home](assets/screenshorts/home.jpg)
 
 ### Transações (Lista)
-![Transações - Lista](assets/screenshots/transacoes_lista.jpg)
+![Transações - Lista](assets/screenshorts/transacoes_lista.jpg)
 
 ### Transações (Form)
-![Transações - Form](assets/screenshots/transacao_form.jpg)
+![Transações - Form](assets/screenshorts/transacao_form.jpg)
 
 ### Categorias
-![Categorias](assets/screenshots/categorias.jpg)
+![Categorias](assets/screenshorts/categorias.jpg)
 
 ### Metas
-![Metas](assets/screenshots/metas.jpg)
+![Metas](assets/screenshorts/metas.jpg)
 
 ### Relatórios
-![Relatórios](assets/screenshots/relatorios.jpg)
+![Relatórios](assets/screenshorts/relatorios.jpg)
 
 ### Exportação (PDF/CSV)
-![Exportação](assets/screenshots/exportacao.jpg)
+![Exportação](assets/screenshorts/exportacao.jpg)
 
 ### Orçamento / Configuração
-![Orçamento](assets/screenshots/orcamento.jpg)
+![Orçamento](assets/screenshorts/orcamento.jpg)
 
 ### Recorrências
-![Recorrências](assets/screenshots/recorrencias.jpg)
+![Recorrências](assets/screenshorts/recorrencias.jpg)
 
 ---
 
