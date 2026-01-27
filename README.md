@@ -21,32 +21,26 @@ Este projeto foi desenvolvido para **portfólio**, aplicando boas práticas de a
 
 
 
-<h3>Home</h3>
-<img src="assets/screenshorts/home.jpg" width="260" />
+<p>
+  <img src="assets/screenshorts/home.jpg" width="260" />
+  <img src="assets/screenshorts/transacoes_lista.jpg" width="260" />
+</p>
+<p>
+  <img src="assets/screenshorts/transacao_form.jpg" width="260" />
+  <img src="assets/screenshorts/categorias.jpg" width="260" />
+</p>
+<p>
+  <img src="assets/screenshorts/metas.jpg" width="260" />
+  <img src="assets/screenshorts/relatorios.jpg" width="260" />
+</p>
+<p>
+  <img src="assets/screenshorts/exportacao.jpg" width="260" />
+  <img src="assets/screenshorts/orcamento.jpg" width="260" />
+</p>
+<p>
+  <img src="assets/screenshorts/recorrencias.jpg" width="260" />
+</p>
 
-<h3>Transações (Lista)</h3>
-<img src="assets/screenshorts/transacoes_lista.jpg" width="260" />
-
-<h3>Transações (Form)</h3>
-<img src="assets/screenshorts/transacao_form.jpg" width="260" />
-
-<h3>Categorias</h3>
-<img src="assets/screenshorts/categorias.jpg" width="260" />
-
-<h3>Metas</h3>
-<img src="assets/screenshorts/metas.jpg" width="260" />
-
-<h3>Relatórios</h3>
-<img src="assets/screenshorts/relatorios.jpg" width="260" />
-
-<h3>Exportação (PDF/CSV)</h3>
-<img src="assets/screenshorts/exportacao.jpg" width="260" />
-
-<h3>Orçamento / Configuração</h3>
-<img src="assets/screenshorts/orcamento.jpg" width="260" />
-
-<h3>Recorrências</h3>
-<img src="assets/screenshorts/recorrencias.jpg" width="260" />
 
 
 ---
