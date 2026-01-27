@@ -171,7 +171,7 @@ lib/
 
 ```bash
 # 1) Clonar o repositório
-git clone https://github.com/SEU_USUARIO/SEU_REPO.git
+git clone https://https://github.com/LeandrooEloi/App-controle-financeiro.git
 
 # 2) Entrar na pasta
 cd SEU_REPO
