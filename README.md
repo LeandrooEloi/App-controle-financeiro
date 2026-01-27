@@ -19,42 +19,52 @@ Este projeto foi desenvolvido para **portfólio**, aplicando boas práticas de a
 
 ## Prints das telas
 
-<p align="center">
-  <img src="assets/screenshorts/home.jpg" width="220" />
-  <img src="assets/screenshorts/transacoes_lista.jpg" width="220" />
-  <img src="assets/screenshorts/transacao_form.jpg" width="220" />
-</p>
-<p align="center">
-  <sub><b>Home</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub><b>Transações (Lista)</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub><b>Transações (Form)</b></sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/screenshorts/home.jpg" width="220" /><br/>
+      <sub><b>Home</b></sub>
+    </td>
+    <td align="center">
+      <img src="assets/screenshorts/transacoes_lista.jpg" width="220" /><br/>
+      <sub><b>Transações (Lista)</b></sub>
+    </td>
+    <td align="center">
+      <img src="assets/screenshorts/transacao_form.jpg" width="220" /><br/>
+      <sub><b>Transações (Form)</b></sub>
+    </td>
+  </tr>
 
-<br/>
+  <tr>
+    <td align="center">
+      <img src="assets/screenshorts/categorias.jpg" width="220" /><br/>
+      <sub><b>Categorias</b></sub>
+    </td>
+    <td align="center">
+      <img src="assets/screenshorts/metas.jpg" width="220" /><br/>
+      <sub><b>Metas</b></sub>
+    </td>
+    <td align="center">
+      <img src="assets/screenshorts/relatorios.jpg" width="220" /><br/>
+      <sub><b>Relatórios</b></sub>
+    </td>
+  </tr>
 
-<p align="center">
-  <img src="assets/screenshorts/categorias.jpg" width="220" />
-  <img src="assets/screenshorts/metas.jpg" width="220" />
-  <img src="assets/screenshorts/relatorios.jpg" width="220" />
-</p>
-<p align="center">
-  <sub><b>Categorias</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub><b>Metas</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub><b>Relatórios</b></sub>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src="assets/screenshorts/exportacao.jpg" width="220" />
-  <img src="assets/screenshorts/orcamento.jpg" width="220" />
-  <img src="assets/screenshorts/recorrencias.jpg" width="220" />
-</p>
-<p align="center">
-  <sub><b>Exportação (PDF/CSV)</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub><b>Orçamento / Config.</b></sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub><b>Recorrências</b></sub>
-</p>
+  <tr>
+    <td align="center">
+      <img src="assets/screenshorts/exportacao.jpg" width="220" /><br/>
+      <sub><b>Exportação (PDF/CSV)</b></sub>
+    </td>
+    <td align="center">
+      <img src="assets/screenshorts/orcamento.jpg" width="220" /><br/>
+      <sub><b>Orçamento / Config.</b></sub>
+    </td>
+    <td align="center">
+      <img src="assets/screenshorts/recorrencias.jpg" width="220" /><br/>
+      <sub><b>Recorrências</b></sub>
+    </td>
+  </tr>
+</table>
 
 
 
