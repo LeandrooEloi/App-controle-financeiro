@@ -21,32 +21,33 @@ Este projeto foi desenvolvido para **portfólio**, aplicando boas práticas de a
 
 
 
-### Home
-![Home](assets/screenshorts/home.jpg)
+<h3>Home</h3>
+<img src="assets/screenshorts/home.jpg" width="260" />
 
-### Transações (Lista)
-![Transações - Lista](assets/screenshorts/transacoes_lista.jpg)
+<h3>Transações (Lista)</h3>
+<img src="assets/screenshorts/transacoes_lista.jpg" width="260" />
 
-### Transações (Form)
-![Transações - Form](assets/screenshorts/transacao_form.jpg)
+<h3>Transações (Form)</h3>
+<img src="assets/screenshorts/transacao_form.jpg" width="260" />
 
-### Categorias
-![Categorias](assets/screenshorts/categorias.jpg)
+<h3>Categorias</h3>
+<img src="assets/screenshorts/categorias.jpg" width="260" />
 
-### Metas
-![Metas](assets/screenshorts/metas.jpg)
+<h3>Metas</h3>
+<img src="assets/screenshorts/metas.jpg" width="260" />
 
-### Relatórios
-![Relatórios](assets/screenshorts/relatorios.jpg)
+<h3>Relatórios</h3>
+<img src="assets/screenshorts/relatorios.jpg" width="260" />
 
-### Exportação (PDF/CSV)
-![Exportação](assets/screenshorts/exportacao.jpg)
+<h3>Exportação (PDF/CSV)</h3>
+<img src="assets/screenshorts/exportacao.jpg" width="260" />
 
-### Orçamento / Configuração
-![Orçamento](assets/screenshorts/orcamento.jpg)
+<h3>Orçamento / Configuração</h3>
+<img src="assets/screenshorts/orcamento.jpg" width="260" />
 
-### Recorrências
-![Recorrências](assets/screenshorts/recorrencias.jpg)
+<h3>Recorrências</h3>
+<img src="assets/screenshorts/recorrencias.jpg" width="260" />
+
 
 ---
 
