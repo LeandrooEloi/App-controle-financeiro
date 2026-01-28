@@ -186,6 +186,6 @@ flutter run
 Leandro Oliveira
 GitHub: https://github.com/LeandrooEloi
 
-LinkedIn: https://www.linkedin.com/in/leandro-eloi-a9b1443a9/
+LinkedIn: https://www.linkedin.com/in/leandrooeloi
 
 
